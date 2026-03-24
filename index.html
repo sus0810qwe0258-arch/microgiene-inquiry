@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Microgiene - 품질 문의 접수</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="qa_data.js?v=202603181730"></script>
+  <script src="products.js?v=202603181730"></script>
+  <script src="script.js?v=202603181730" defer></script>
+</head>
+<body>
+
+  <div class="container">
+    <div class="form-wrapper">
+      <div class="header">
+        <!-- 제공해주신 로고 이미지 URL 대체 시 사용. 여기선 텍스트 로고 처리 후 스타일 적용. 추가로 이미지 첨부 시 src 에 주소 입력 -->
+        <h1 class="title">
+          <span style="color:#233454;">Micro</span><span style="color:#67a61d;">giene</span>
+        </h1>
+        <p class="subtitle">품질 관련 고객 문의 접수처입니다.</p>
+      </div>
+
+      <form id="inquiryForm">
+        <!-- 고객사명 및 이메일 -->
+        <div class="form-group" style="display: flex; gap: 15px; flex-wrap: wrap;">
+          <div style="flex: 1; min-width: 200px;">
+            <label for="companyName" class="form-label">고객사명 *</label>
+            <input type="text" id="companyName" class="form-control" placeholder="예: 한국병원" required>
+          </div>
+          <div style="flex: 1; min-width: 200px;">
+            <label for="customerEmail" class="form-label">답변 받을 이메일 *</label>
+            <input type="email" id="customerEmail" class="form-control" placeholder="example@email.com" required>
+          </div>
+        </div>
+
+        <!-- 담당자 정보 (선택사항 - 중간유통자 등 대응) -->
+        <div class="form-group" style="background: #f8fafc; padding: 15px; border-radius: 8px; border: 1px solid #e2e8f0; margin-top: 10px;">
+          <p style="font-size: 0.82rem; color: #64748b; margin-bottom: 12px; font-weight: 500; line-height: 1.4;">
+            ※ 클레임 진행사항 공유를 위한 담당자 정보 입력 부탁드립니다. (선택 입력)
+          </p>
+          <div style="display: flex; gap: 15px; flex-wrap: wrap;">
+            <div style="flex: 1; min-width: 200px;">
+              <label for="contactName" class="form-label">담당자(업체명/이름)</label>
+              <input type="text" id="contactName" class="form-control" placeholder="예: (주)미래유통 / 홍길동">
+            </div>
+            <div style="flex: 1; min-width: 200px;">
+              <label for="phoneNumber" class="form-label">연락처</label>
+              <input type="tel" id="phoneNumber" class="form-control" placeholder="예: 010-1234-5678">
+            </div>
+          </div>
+        </div>
+
+        <!-- 제품 목록 (멀티 입력) -->
+        <div class="form-group">
+          <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px;">
+            <label class="form-label" style="margin-bottom: 0;">제품 정보 *</label>
+            <button type="button" id="btnAddProduct" class="btn-add-product">＋ 제품 추가</button>
+          </div>
+          <div id="productList">
+            <!-- 첫 번째 제품 행은 JS로 렌더링 -->
+          </div>
+        </div>
+
+        <!-- 문의 내용 -->
+        <div class="form-group">
+          <label for="inquiryText" class="form-label">문의 내용 *</label>
+          <textarea id="inquiryText" class="form-control" placeholder="예: 2통 중 한통만 먼저 사용 중인데 탄화물이 많다고 합니다..." required></textarea>
+        </div>
+
+        <!-- 사진/파일 첨부 -->
+        <div class="form-group">
+          <label class="form-label">사진 또는 파일 첨부</label>
+          <div class="file-upload-wrapper">
+            <span class="file-upload-icon">📁</span>
+            <span class="file-upload-text">클릭하여 파일을 선택하세요 (최대 5개)</span>
+            <input type="file" id="attachment" class="file-input" multiple accept="image/*, .pdf, .doc, .docx, .xls, .xlsx">
+          </div>
+          <div id="fileList" class="file-list"></div>
+        </div>
+
+        <!-- Q&A 예측 검색 영역 -->
+        <div class="qa-section">
+          <label for="qaSearch" class="form-label">🔍 자주 묻는 질문(Q&A) 유사 사례</label>
+          <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 12px;">과거 사례 분석을 통해 유사한 문제의 원인과 해결책을 즉시 보여드립니다.</p>
+          <input type="text" id="qaSearch" class="form-control" placeholder="증상이나 질문을 입력해보세요 (예: 배지에 검은 점이 생겨요)" autocomplete="off">
+          <div id="qaResults" class="qa-results" style="display: none;"></div>
+        </div>
+
+        <!-- 제출 버튼 -->
+        <button type="submit" class="btn-submit">문의 접수하기</button>
+      </form>
+    </div>
+  </div>
+
+</body>
+</html>
